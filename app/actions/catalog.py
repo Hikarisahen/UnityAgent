@@ -5,7 +5,7 @@ from typing import Any
 from app.models.contracts import ActionCommand
 
 
-ACTION_CATALOG: dict[str, dict[str, Any]] = {
+ACTION_CATALOG: dict[str, dict[str, Any]] = {   # 行动目录，定义了每个行动的类型、目标和参数
     "wait": {
         "action_type": "wait",
         "target_type": "none",

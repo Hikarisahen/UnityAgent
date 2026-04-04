@@ -16,8 +16,11 @@ class AgentGraphBuilder:
 
     def build(self):
         workflow = StateGraph(AgentGraphState)
+        # 这个节点负责将原始的环境信息、玩家输入等感知数据进行规范化，生成一个统一格式的环境摘要，供后续决策使用。
         workflow.add_node("normalize_perception", self.nodes.normalize_perception)
+        # 这个节点负责根据规范化后的环境摘要、NPC模板中的系统规则和允许的动作列表，调用LLM进行决策，输出一个动作名称、台词和情绪标签。
         workflow.add_node("decide", self.nodes.decide)
+        # 这个节点负责验证LLM输出的动作名称是否合法，如果不合法则替换为默认动作，并记录警告信息。
         workflow.add_node("validate_action", self.nodes.validate_action)
 
         workflow.add_edge(START, "normalize_perception")

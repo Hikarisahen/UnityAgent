@@ -26,6 +26,8 @@ app.include_router(agent_router)
 
 @app.exception_handler(Exception)
 async def global_exception_handler(_, exc: Exception):
+    import traceback
+    traceback.print_exc()
     return JSONResponse(
         status_code=500,
         content={

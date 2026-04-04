@@ -10,7 +10,7 @@ from app.services.agent_service import AgentService
 router = APIRouter(prefix="/agent", tags=["agent"])
 
 
-@lru_cache(maxsize=1)
+@lru_cache(maxsize=1)  # 单例模式，缓存 AgentService 实例
 def get_agent_service() -> AgentService:
     return AgentService()
 

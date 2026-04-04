@@ -30,6 +30,10 @@ class PromptService:
         return " | ".join(fragments)
 
     def build_environment_summary_from_state(self, state: AgentGraphState) -> str:
+        """
+            从 AgentGraphState 中构建环境摘要字符串，供系统提示词使用。
+            优先使用已经存在的 environment_summary 字段，如果没有则根据 player_input 和 allowed_actions
+        """
         fragments: list[str] = []
 
         if state.get("environment_summary"):
